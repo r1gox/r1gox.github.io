@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Kinox — proyectos, aplicaciones y herramientas del ecosistema Kinox.">
+  <title>Kinox — Centro de proyectos</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b10;
+      --panel: rgba(18, 22, 31, .82);
+      --panel2: #121722;
+      --line: rgba(255,255,255,.09);
+      --muted: #929bad;
+      --text: #f4f6fb;
+      --accent: #a78bfa;
+      --accent2: #6d5dfc;
+      --cyan: #67d8e8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(109,93,252,.22), transparent 48%),
+        radial-gradient(ellipse at 100% 45%, rgba(40,170,190,.08), transparent 35%),
+        var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      height: 76px; display:flex; align-items:center; justify-content:space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:.3px; }
+    .logo {
+      width:37px; height:37px; border-radius:12px; display:grid; place-items:center;
+      color:white; font-weight:900; font-size:20px;
+      background:linear-gradient(145deg,#9b83ff,#5944db);
+      box-shadow:0 7px 25px rgba(109,93,252,.28);
+    }
+    nav { display:flex; gap:25px; color:#aab2c2; font-size:13px; }
+    nav a:hover, .text-link:hover { color:white; }
+    .hero { text-align:center; padding:92px 0 58px; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px; padding:7px 12px;
+      border:1px solid rgba(167,139,250,.25); border-radius:99px;
+      background:rgba(109,93,252,.09); color:#c7b9ff; font-size:11px;
+      font-weight:750; letter-spacing:1.5px; text-transform:uppercase;
+    }
+    .dot { width:7px; height:7px; border-radius:50%; background:#9e8aff; box-shadow:0 0 12px #9e8aff; }
+    h1 { margin:22px 0 14px; font-size:clamp(42px,7vw,76px); line-height:1.02; letter-spacing:-3.8px; }
+    h1 span {
+      background:linear-gradient(100deg,#fff 15%,#b9a8ff 58%,#6edce8);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .intro { max-width:650px; margin:0 auto; color:#a4adbd; font-size:16px; line-height:1.8; }
+    .hero-actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:30px; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      padding:13px 19px; border-radius:12px; font-weight:750; font-size:13px;
+      border:1px solid var(--line); transition:.2s ease;
+    }
+    .btn:hover { transform:translateY(-2px); }
+    .primary { background:linear-gradient(110deg,#8068f5,#6551df); border-color:transparent; color:white; box-shadow:0 10px 30px rgba(109,93,252,.22); }
+    .secondary { background:rgba(255,255,255,.04); color:#e4e8f1; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin:16px 0 20px; }
+    h2 { margin:0; font-size:22px; letter-spacing:-.5px; }
+    .section-head p { margin:6px 0 0; color:var(--muted); font-size:13px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .card {
+      position:relative; overflow:hidden; padding:23px; min-height:220px;
+      border:1px solid var(--line); border-radius:19px;
+      background:linear-gradient(145deg,rgba(24,29,42,.94),rgba(14,18,26,.92));
+      transition:border-color .2s, transform .2s;
+    }
+    .card:hover { border-color:rgba(167,139,250,.4); transform:translateY(-3px); }
+    .card:after {
+      content:""; position:absolute; width:170px; height:170px; right:-80px; top:-90px;
+      border-radius:50%; background:rgba(132,108,255,.11); filter:blur(3px); pointer-events:none;
+    }
+    .card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .app-icon {
+      width:45px; height:45px; border-radius:14px; display:grid; place-items:center;
+      font-size:19px; font-weight:900; background:rgba(167,139,250,.13);
+      border:1px solid rgba(167,139,250,.19); color:#c6b9ff;
+    }
+    .tag { color:#aab4c7; border:1px solid var(--line); border-radius:99px; padding:5px 9px; font-size:10px; }
+    h3 { margin:18px 0 7px; font-size:19px; }
+    .desc { color:#9ca6b8; font-size:13px; line-height:1.7; min-height:44px; margin:0 0 18px; }
+    .card-links { display:flex; flex-wrap:wrap; align-items:center; gap:15px; font-size:12px; font-weight:750; }
+    .card-links a:first-child { color:#c2b4ff; }
+    .text-link { color:#aab4c7; }
+    .download-note {
+      margin-top:19px; padding:14px 16px; border:1px solid rgba(103,216,232,.17);
+      border-radius:13px; background:rgba(103,216,232,.045);
+      color:#aeb9c8; font-size:12px; line-height:1.65;
+    }
+    .download-note strong { color:#d6f7fa; }
+    footer {
+      display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      margin-top:58px; padding:23px 0 30px; border-top:1px solid var(--line);
+      color:#778194; font-size:11px;
+    }
+    @media(max-width:700px) {
+      .wrap { width:min(100% - 28px,560px); }
+      header { height:66px; } nav { gap:14px; font-size:12px; }
+      .hero { padding:72px 0 48px; } h1 { letter-spacing:-2.3px; }
+      .intro { font-size:14px; } .grid { grid-template-columns:1fr; }
+      .card { min-height:unset; } .desc { min-height:unset; }
+      .section-head { align-items:start; flex-direction:column; }
+    }
+    @media(max-width:390px) { nav a:first-child { display:none; } .btn { width:100%; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="Kinox inicio">
+      <span class="logo">K</span><span>KINOX<span style="color:#9e8aff">.</span></span>
+    </a>
+    <nav aria-label="Navegación">
+      <a href="#proyectos">Proyectos</a>
+      <a href="https://github.com/r1gox" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> Ecosistema de proyectos</div>
+      <h1>Todo comienza<br><span>con Kinox.</span></h1>
+      <p class="intro">
+        Un espacio para descubrir las aplicaciones, herramientas y proyectos
+        desarrollados alrededor de Kinox. Explora cada proyecto y accede a sus
+        archivos desde sus repositorios oficiales.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/r1gox/Kinox-PC/archive/refs/heads/main.zip">
+          ↓ Descargar Kinox-PC
+        </a>
+        <a class="btn secondary" href="#proyectos">Explorar proyectos <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="section-head">
+        <div>
+          <h2>Proyectos</h2>
+          <p>Accesos directos a los repositorios y sus archivos.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <div class="app-icon">K</div>
+            <span class="tag">Windows · Escritorio</span>
+          </div>
+          <h3>Kinox-PC</h3>
+          <p class="desc">Aplicación de escritorio para Windows, con interfaz Kinox y modo navegador. Consulta el repositorio para instrucciones, requisitos y compilación.</p>
+          <div class="card-links">
+            <a href="https://github.com/r1gox/Kinox-PC/archive/refs/heads/main.zip">Descargar ZIP del proyecto ↓</a>
+            <a class="text-link" href="https://github.com/r1gox/Kinox-PC" target="_blank" rel="noopener">Ver código ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="app-icon">M</div>
+            <span class="tag">Web · Catálogo</span>
+          </div>
+          <h3>Kinox / MovieZone</h3>
+          <p class="desc">Proyecto web con catálogo de películas, series y anime. Explora la aplicación y consulta su código fuente y documentación.</p>
+          <div class="card-links">
+            <a href="https://moviezone-teal.vercel.app/" target="_blank" rel="noopener">Abrir aplicación ↗</a>
+            <a class="text-link" href="https://github.com/r1gox/Kinox" target="_blank" rel="noopener">Ver repositorio ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="app-icon">TV</div>
+            <span class="tag">TV · Proyecto</span>
+          </div>
+          <h3>KinoxTV</h3>
+          <p class="desc">Repositorio del proyecto KinoxTV. Accede al archivo ZIP disponible y revisa el contenido publicado.</p>
+          <div class="card-links">
+            <a href="https://github.com/r1gox/KinoxTV/raw/refs/heads/main/KinoxTV.zip">Descargar KinoxTV.zip ↓</a>
+            <a class="text-link" href="https://github.com/r1gox/KinoxTV" target="_blank" rel="noopener">Ver repositorio ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="app-icon">R</div>
+            <span class="tag">Repositorio</span>
+          </div>
+          <h3>RINOX</h3>
+          <p class="desc">Acceso al repositorio RINOX. Consulta sus archivos, novedades e instrucciones directamente en GitHub.</p>
+          <div class="card-links">
+            <a href="https://github.com/r1goxjx/RINOX" target="_blank" rel="noopener">Abrir repositorio ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="download-note">
+        <strong>Importante sobre Kinox-PC:</strong> el botón principal descarga el ZIP del código fuente de la rama principal,
+        no un instalador .EXE. El README del repositorio indica cómo generar la versión portable.
+        Revisa siempre las instrucciones y los requisitos antes de ejecutar el proyecto.
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> Kinox · Proyectos independientes</span>
+    <a href="https://github.com/r1gox" target="_blank" rel="noopener">github.com/r1gox ↗</a>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
