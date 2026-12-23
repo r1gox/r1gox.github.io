@@ -73,3 +73,30 @@ draw(0);
   link.textContent='Comprobar en GitHub';
  }
 })();
+
+
+// Fichas informativas de proyectos: contenido basado en los README de GitHub.
+(()=>{
+ const projects={
+  "kinox-pc":{platform:"WINDOWS · 64 BITS",title:"Kinox PC",description:"Aplicación multimedia de escritorio para Windows que reúne películas, series y anime en una interfaz moderna y sencilla de usar.",features:["Catálogo organizado por películas, series y anime.","Reproducción de distintos enlaces y formatos, según la fuente.","Herramientas de soporte: FFmpeg, FFprobe y yt-dlp para las funciones que las requieren.","Dos ediciones disponibles: Portable y Setup."],url:"https://github.com/r1gox/Kinox-PC"},
+  "kinox-web":{platform:"WEB · NAVEGADOR",title:"Kinox",description:"Catálogo web en español para explorar películas, series y anime. Funciona desde el navegador sin instalar una aplicación.",features:["Fichas con títulos, posters, fondos, sinopsis y géneros mediante TMDB.","Perfiles, favoritos e historial guardados en el navegador.","Sin cuenta, los datos permanecen localmente; con cuenta opcional se sincronizan entre dispositivos.","Compatible con computadora, tableta y móvil."],url:"https://moviezone-teal.vercel.app/"},
+  "kinoxtv":{platform:"ROKU · BRIGHTSCRIPT / SCENEGRAPH",title:"KinoxTV",description:"Canal privado para Roku con películas, canales de televisión por cable y televisión IPTV organizada por países. Su interfaz está pensada para navegar con el control remoto.",features:["Catálogo de películas con portada, detalle, rating, géneros y reproducción.","Canales de TV por cable mediante listas M3U.","TV por países con canales IPTV.","Buscador de películas e instrucciones dentro de la aplicación.","Instalación por sideload desde el modo desarrollador de Roku; no está en Roku Channel Store."],url:"https://github.com/r1gox/KinoxTV"},
+  "rynox":{platform:"ANDROID · APK",title:"Rynox",description:"Reproductor de música para Android con una interfaz inspirada en Apple Music, sin anuncios y sin necesidad de crear una cuenta.",features:["Reproducción en segundo plano y controles en pantalla de bloqueo y Bluetooth.","Letras sincronizadas con animaciones a 60 fps y traducción integrada.","Audio de alta calidad con recuperación automática de reproducción.","Descargas offline y perfiles independientes.","Android 8.0 o superior."],url:"https://github.com/rigoxjz/RYNOX/releases/latest"}
+ };
+ const modal=document.getElementById("project-info");
+ if(!modal)return;
+ const close=()=>modal.close();
+ document.querySelectorAll("[data-project-info]").forEach(button=>button.addEventListener("click",()=>{
+  const p=projects[button.dataset.projectInfo];if(!p)return;
+  document.getElementById("project-info-platform").textContent=p.platform;
+  document.getElementById("project-info-title").textContent=p.title;
+  document.getElementById("project-info-description").textContent=p.description;
+  const list=document.getElementById("project-info-features");list.replaceChildren();
+  p.features.forEach(feature=>{const item=document.createElement("div");item.className="project-feature";item.textContent=feature;list.append(item)});
+  const link=document.getElementById("project-info-link");link.href=p.url;
+  modal.showModal();
+ }));
+ modal.querySelector(".project-close").addEventListener("click",close);
+ document.getElementById("project-info-dismiss").addEventListener("click",close);
+ modal.addEventListener("click",e=>{if(e.target===modal)close()});
+})();
