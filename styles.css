@@ -91,3 +91,15 @@ table{min-width:0;font-size:13px}th,td{padding:10px 6px}.steps{gap:16px}
 .download-card h3{margin:0}.download-card p{margin:0}.download-card .btn{width:100%;justify-content:center;text-align:center}
 .download-status{font-size:13px;color:var(--soft)}
 .download-card .tag{font-size:12px}
+
+/* Separación y jerarquía de acciones en descargas */
+.download-grid{gap:22px;align-items:stretch}
+.download-card{gap:16px;padding:28px}
+.download-card h3{margin-top:2px}
+.download-card p{line-height:1.6}
+.download-card .btn{min-height:48px;padding:12px 18px;border-radius:13px;letter-spacing:.01em;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.download-card .btn+.btn{margin-top:3px}
+.download-card .btn:not(.main){background:transparent;border-color:var(--line)}
+.download-card .btn:not(.main):hover{background:var(--bg);border-color:var(--link)}
+.download-card .main:hover{filter:brightness(1.06)}
+@media(max-width:760px){.download-grid{gap:16px}.download-card{padding:22px;gap:14px}}
