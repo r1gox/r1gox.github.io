@@ -84,3 +84,10 @@ section{padding:48px 0}.device{border-width:6px}.device[data-d=pc],.device[data-
 .device[data-d=phone]{height:380px}.bento>div{padding:20px}.get{border-radius:20px}.get .btn,.hero>div>.actions:not(.center) .btn{width:100%;justify-content:center;text-align:center}
 table{min-width:0;font-size:13px}th,td{padding:10px 6px}.steps{gap:16px}
 }
+
+/* Descargas de todos los proyectos */
+.download-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:28px}
+.download-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;min-width:0}
+.download-card h3{margin:0}.download-card p{margin:0}.download-card .btn{width:100%;justify-content:center;text-align:center}
+.download-status{font-size:13px;color:var(--soft)}
+.download-card .tag{font-size:12px}
