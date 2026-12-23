@@ -103,3 +103,12 @@ table{min-width:0;font-size:13px}th,td{padding:10px 6px}.steps{gap:16px}
 .download-card .btn:not(.main):hover{background:var(--bg);border-color:var(--link)}
 .download-card .main:hover{filter:brightness(1.06)}
 @media(max-width:760px){.download-grid{gap:16px}.download-card{padding:22px;gap:14px}}
+
+/* Organización por tipo de acceso en Descargas */
+.download-category{margin-top:34px}
+.download-heading{display:grid;gap:7px;margin-bottom:16px}
+.download-heading>span{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--link)}
+.download-heading h3{margin:0;font-size:clamp(19px,2.4vw,25px)}
+.download-heading p{margin:0;color:var(--soft);font-size:14px}
+.download-actions{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:auto}
+.download-actions .btn+.btn{margin-top:0}
