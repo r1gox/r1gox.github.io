@@ -1,174 +1,24 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080a13">
-<meta name="description" content="Kinox Studio: proyectos de entretenimiento para Windows, Android, Roku y la web. Descubre Kinox PC, MovieZone, KinoxTV, PlayZoneTV y Rynox.">
-<title>Kinox Studio — Entretenimiento sin límites</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#080a13;--panel:#101522;--panel2:#141b2b;--line:#ffffff15;--text:#f4f6ff;--muted:#98a2b8;--purple:#9b7bff;--cyan:#65d9ee;--pink:#e68bd5;--radius:24px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "DM Sans",sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 12% 5%,#6d4cff1c,transparent 35%),radial-gradient(ellipse at 90% 20%,#27c6df12,transparent 34%),linear-gradient(180deg,#080a13,#0a0e19 55%,#080a13)}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
-header{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:#080a13d9;backdrop-filter:blur(18px)}
-.logo{display:flex;align-items:center;gap:11px;font:700 21px "Space Grotesk",sans-serif;letter-spacing:-.7px}
-.logo-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#9b7bff,#4e9cff 65%,#65d9ee);color:#080a13;font:700 22px "Space Grotesk";box-shadow:0 6px 28px #8062ff55}
-.logo span:last-child{color:#a9b4ca;font-weight:500}
-nav{display:flex;align-items:center;gap:7px}nav a{padding:9px 14px;border-radius:99px;color:#b4bed1;font-size:13px;font-weight:700;transition:.2s}nav a:hover{background:#ffffff0c;color:#fff}
-.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);font-weight:800;font-size:13px;transition:transform .2s,border-color .2s,background .2s}
-.nav-cta{background:#ffffff0a;color:#fff}.btn:hover,.nav-cta:hover{transform:translateY(-2px);border-color:#9b7bff88}
-.btn.primary{background:linear-gradient(110deg,#9b7bff,#6b9cff);border-color:transparent;color:#090b16;box-shadow:0 10px 30px #8062ff30}
-.btn.ghost{background:#ffffff08;color:#edf0ff}.btn.small{padding:9px 13px;font-size:12px;border-radius:10px}
-.hero{position:relative;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:54px;padding:88px 0 66px;min-height:590px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#c4b4ff;text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:800}
-.eyebrow:before{content:"";width:23px;height:1px;background:var(--purple)}
-h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-1.6px}
-h1{font-size:clamp(48px,6.3vw,78px);line-height:.99;margin:22px 0 23px;max-width:650px}
-.gradient{background:linear-gradient(100deg,#c5b5ff 5%,#8caeff 55%,#6fe2eb);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-copy{max-width:510px;color:var(--muted);font-size:16px;line-height:1.85;margin-bottom:28px}
-.actions{display:flex;gap:11px;flex-wrap:wrap}.micro{display:flex;align-items:center;gap:9px;margin-top:26px;color:#7f8aa3;font-size:11px}.micro i{width:6px;height:6px;background:#65d9ee;border-radius:50%;box-shadow:0 0 12px #65d9ee}
-.showcase{position:relative;min-height:420px;display:grid;place-items:center}
-.orbit{position:absolute;width:390px;height:390px;border:1px solid #9b7bff20;border-radius:50%;box-shadow:0 0 100px #7756ff12,inset 0 0 80px #7756ff0b}
-.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #65d9ee1c;border-radius:50%;inset:28px}.orbit:after{inset:62px;border-color:#ffffff10}
-.screen{position:relative;width:min(100%,440px);aspect-ratio:1.16;border:1px solid #ffffff25;border-radius:25px;padding:12px;background:linear-gradient(145deg,#242b42,#0b0e19 60%);box-shadow:0 35px 100px #000b,0 0 65px #7c62ff24;transform:rotate(2deg)}
-.screen-inner{height:100%;border-radius:16px;overflow:hidden;position:relative;background:radial-gradient(circle at 80% 15%,#7a5bff88,transparent 34%),linear-gradient(135deg,#171e36,#0a1020 65%,#1c1230);padding:23px;display:flex;flex-direction:column;justify-content:space-between}
-.screen-top{display:flex;align-items:center;justify-content:space-between;color:#dce4ff;font-size:10px;font-weight:800;letter-spacing:1.6px}.screen-top b{padding:5px 9px;border-radius:99px;background:#ffffff12;color:#b9a7ff}
-.screen-title{font:700 clamp(32px,5vw,55px)/.95 "Space Grotesk";letter-spacing:-2px;max-width:280px}.screen-title span{color:#9f8aff}
-.screen-bottom{display:flex;gap:7px}.screen-bottom i{height:4px;flex:1;border-radius:9px;background:#ffffff24}.screen-bottom i:first-child{background:#a58aff}
-.float-chip{position:absolute;padding:12px 15px;border:1px solid #ffffff1e;border-radius:14px;background:#121a2beF;box-shadow:0 15px 40px #0007;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;animation:float 5s ease-in-out infinite}
-.float-chip b{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#9b7bff22;color:#bca9ff;font-size:14px}
-.chip-one{top:42px;right:-8px}.chip-two{bottom:43px;left:-18px;animation-delay:-2.5s}
-@keyframes float{50%{transform:translateY(-9px)}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;background:linear-gradient(110deg,#111827,#0d1320);overflow:hidden}
-.stat{padding:22px 25px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{display:block;font:700 29px "Space Grotesk";letter-spacing:-1px}.stat span{font-size:11px;color:var(--muted)}
-section{padding:90px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}.section-head h2{font-size:clamp(34px,4.5vw,49px);line-height:1.05;margin:9px 0 0}.section-head p{max-width:430px;margin:0;color:var(--muted);font-size:13px}
-.project-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}
-.project{grid-column:span 2;position:relative;overflow:hidden;min-height:290px;padding:24px;border-radius:21px;border:1px solid var(--line);background:linear-gradient(145deg,#151c2b,#0e1320 72%);display:flex;flex-direction:column;align-items:flex-start;transition:transform .25s,border-color .25s,background .25s}
-.project:nth-child(4),.project:nth-child(5){grid-column:span 3;min-height:260px}
-.project:hover{transform:translateY(-5px);border-color:#9b7bff66;background:linear-gradient(145deg,#1a2035,#101727 72%)}
-.project:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-65px;top:-80px;background:var(--glow,#8062ff);filter:blur(70px);opacity:.19;pointer-events:none}
-.project-top{display:flex;align-items:center;justify-content:space-between;width:100%;position:relative}
-.project-icon{width:42px;height:42px;border:1px solid #ffffff18;border-radius:13px;display:grid;place-items:center;background:#ffffff09;color:var(--accent,#b5a2ff);font:700 18px "Space Grotesk"}
-.tag{font-size:9px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800;color:#aab5cb;background:#ffffff09;border:1px solid #ffffff10;padding:6px 9px;border-radius:99px}
-.project h3{font-size:25px;margin:21px 0 9px;letter-spacing:-.8px}.project p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:20px;max-width:440px;flex:1}
-.project-links{display:flex;gap:8px;flex-wrap:wrap;position:relative}
-.gallery-list{display:grid;grid-template-columns:1fr 1fr;gap:24px}.gallery-block{min-width:0}.gallery-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.gallery-title h3{font-size:19px;margin:0;letter-spacing:-.4px}.gallery-title span{font-size:10px;color:var(--muted)}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.shot{position:relative;display:block;aspect-ratio:1.2;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#171e31,#0c1120);color:#aeb8cd}
-.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.shot:hover img{transform:scale(1.06)}
-.shot span{position:absolute;left:8px;right:8px;bottom:8px;padding:5px 8px;background:#070a13c9;border:1px solid #ffffff1a;border-radius:8px;font-size:9px;font-weight:800;backdrop-filter:blur(8px)}
-.shot.placeholder{display:grid;place-items:center;text-align:center;padding:10px;border-style:dashed}.shot.placeholder b{font-size:10px}.shot.placeholder small{display:block;font-size:9px;color:#7f8aa3;margin-top:3px}
-.download-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;padding:34px;border:1px solid #a58aff33;border-radius:25px;background:radial-gradient(ellipse at 0% 0%,#8260ff20,transparent 55%),linear-gradient(120deg,#12192a,#0d1320)}
-.download-intro h2{font-size:37px;line-height:1.05;margin:13px 0}.download-intro p{font-size:12px;color:var(--muted);line-height:1.8}.download-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.download-card{border:1px solid var(--line);background:#080d18a8;border-radius:17px;padding:20px;display:flex;flex-direction:column;align-items:flex-start}
-.download-card small{color:#b7a5ff;font-size:9px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.download-card h3{font-size:21px;margin:12px 0 7px}.download-card p{font-size:11px;color:var(--muted);line-height:1.7;flex:1;margin-bottom:18px}
-.faq{max-width:850px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:19px 0}.faq summary{cursor:pointer;list-style:none;font-weight:800;font-size:14px;display:flex;justify-content:space-between;gap:20px}.faq summary:after{content:"+";color:var(--purple);font-size:20px;line-height:1}.faq details[open] summary:after{content:"−"}.faq details p{color:var(--muted);font-size:12px;margin:12px 0 0;max-width:700px}
-.footer{border-top:1px solid var(--line);padding:28px 0 40px;display:flex;justify-content:space-between;align-items:center;gap:15px;color:#7f8aa3;font-size:11px}.footer a{color:#c0b2f7}
-dialog{padding:0;border:1px solid #ffffff2a;border-radius:16px;background:#080a13;max-width:min(94vw,1100px);max-height:90vh}dialog img{display:block;max-width:90vw;max-height:85vh}dialog::backdrop{background:#03040bdc;backdrop-filter:blur(8px)}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
-@media(max-width:850px){.hero{grid-template-columns:1fr;gap:18px;padding:65px 0 48px}.showcase{min-height:370px}.project-grid{grid-template-columns:repeat(2,1fr)}.project,.project:nth-child(4),.project:nth-child(5){grid-column:span 1}.gallery-list{grid-template-columns:1fr}.download-panel{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
-@media(max-width:600px){.wrap{width:min(100% - 28px,1160px)}header{height:68px}.logo{font-size:18px}.logo-mark{width:34px;height:34px}nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;right:10px;justify-content:space-around;padding:7px;background:#111827ed;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 35px #0009;backdrop-filter:blur(16px)}nav a{padding:8px 9px;font-size:11px}.nav-cta{display:none}.hero{padding:55px 0 35px;min-height:0}h1{font-size:clamp(45px,13vw,65px)}.hero-copy{font-size:14px}.showcase{min-height:320px}.orbit{width:290px;height:290px}.screen{width:min(100%,360px)}.chip-one{right:0;top:22px}.chip-two{left:0;bottom:22px}.stats{grid-template-columns:1fr 1fr}.stat{padding:17px;border-bottom:1px solid var(--line)}.stat:nth-child(2){border-right:0}.stat:nth-child(3),.stat:nth-child(4){border-bottom:0}.stat strong{font-size:25px}section{padding:65px 0}.project-grid{grid-template-columns:1fr}.project,.project:nth-child(4),.project:nth-child(5){min-height:0}.shots{gap:7px}.shot{border-radius:10px}.download-panel{padding:22px}.download-cards{grid-template-columns:1fr}.footer{padding-bottom:95px;flex-direction:column;align-items:flex-start}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="header"><header class="wrap">
-<a class="logo" href="#inicio" aria-label="Kinox Studio, inicio"><span class="logo-mark">K</span><span>Kinox <span>Studio</span></span></a>
-<nav aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#capturas">Galería</a><a href="#descargas">Descargas</a></nav>
-<a class="nav-cta" href="#descargas">Obtener Kinox <span aria-hidden="true">↗</span></a>
-</header></div>
-<main class="wrap">
-<section class="hero" id="inicio">
-<div>
-<div class="eyebrow">Un universo de proyectos digitales</div>
-<h1>El entretenimiento<br>en <span class="gradient">todas tus pantallas.</span></h1>
-<p class="hero-copy">Creamos experiencias para descubrir, reproducir y disfrutar contenido. Explora el ecosistema Kinox: desde tu computadora hasta tu televisor y tu móvil.</p>
-<div class="actions"><a class="btn primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#descargas">Descargar Kinox PC</a></div>
-<div class="micro"><i></i> Windows · Android · Roku · Web</div>
-</div>
-<div class="showcase" aria-label="Presentación visual de Kinox Studio">
-<div class="orbit"></div>
-<div class="screen"><div class="screen-inner">
-<div class="screen-top"><span>KINOX STUDIO</span><b>EXPLORA</b></div>
-<div class="screen-title">Tu mundo.<br><span>Tu pantalla.</span><br>Tu contenido.</div>
-<div class="screen-bottom"><i></i><i></i><i></i><i></i><i></i></div>
-</div></div>
-<div class="float-chip chip-one"><b>✦</b> Experiencias conectadas</div>
-<div class="float-chip chip-two"><b>▶</b> Hecho para disfrutar</div>
-</div>
-</section>
-<div class="stats" aria-label="Resumen de proyectos"><div class="stat"><strong>05</strong><span>Proyectos activos</span></div><div class="stat"><strong>04</strong><span>Plataformas</span></div><div class="stat"><strong>02</strong><span>Ediciones para PC</span></div><div class="stat"><strong>64 bit</strong><span>Windows compatible</span></div></div>
-
-<section id="proyectos">
-<div class="section-head"><div><div class="eyebrow">El ecosistema</div><h2>Proyectos destacados</h2></div><p>Cinco proyectos, distintas formas de disfrutar el entretenimiento. Elige dónde quieres comenzar.</p></div>
-<div class="project-grid">
-<article class="project" style="--accent:#b6a0ff;--glow:#785bff"><div class="project-top"><span class="project-icon">K</span><span class="tag">Windows · Escritorio</span></div><h3>Kinox PC</h3><p>Una aplicación de escritorio para Windows que reúne películas, series y anime, con reproducción multimedia y herramientas integradas en una interfaz cómoda para tu computadora.</p><div class="project-links"><a class="btn small primary" href="#descargas">Descargar Kinox</a></div></article>
-<article class="project" style="--accent:#f0a2d9;--glow:#b83d9d"><div class="project-top"><span class="project-icon">M</span><span class="tag">Web · Catálogo</span></div><h3>Kinox / MovieZone</h3><p>Explora películas, series y anime desde el navegador. Un catálogo web para descubrir títulos y consultar sus fichas desde cualquier dispositivo.</p><div class="project-links"><a class="btn small primary" href="https://moviezone-teal.vercel.app/" target="_blank" rel="noopener">Abrir MovieZone ↗</a><a class="btn small ghost" href="https://github.com/r1gox/Kinox" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-<article class="project" style="--accent:#b7a6ff;--glow:#6845d5"><div class="project-top"><span class="project-icon">TV</span><span class="tag">Televisión · Roku</span></div><h3>KinoxTV</h3><p>Aplicación para televisores Roku, con navegación adaptada al control remoto y una experiencia de entretenimiento pensada para pantallas grandes.</p><div class="project-links"><a class="btn small ghost" href="#capturas-kinoxtv">Ver capturas</a><a class="btn small ghost" href="https://github.com/r1gox/KinoxTV" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-<article class="project" style="--accent:#75d9ec;--glow:#168eac"><div class="project-top"><span class="project-icon">P</span><span class="tag">Roku · Streaming</span></div><h3>PlayZoneTV</h3><p>Entretenimiento para Roku con distintas secciones de contenido y una navegación visual diseñada para recorrer desde el televisor.</p><div class="project-links"><a class="btn small ghost" href="#capturas-playzone">Ver galería</a><a class="btn small ghost" href="https://github.com/r1gox/PlayZoneTV" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-<article class="project" style="--accent:#ff9fb4;--glow:#b52e58"><div class="project-top"><span class="project-icon">R</span><span class="tag">Android · Música</span></div><h3>Rynox</h3><p>Reproductor musical para Android con reproducción en segundo plano, letras sincronizadas, descargas offline y una interfaz inspirada en Apple Music.</p><div class="project-links"><a class="btn small primary" href="https://github.com/rigoxjz/RYNOX/releases/latest" target="_blank" rel="noopener">Descargar APK ↗</a><a class="btn small ghost" href="https://github.com/rigoxjz/RYNOX" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-</div>
-</section>
-
-<section id="capturas">
-<div class="section-head"><div><div class="eyebrow">Dentro de las aplicaciones</div><h2>Una mirada de cerca</h2></div><p>Vistas de las interfaces y experiencias de los proyectos. Selecciona una imagen para ampliarla.</p></div>
-<div class="gallery-list">
-<div class="gallery-block" id="capturas-kinox"><div class="gallery-title"><h3>Kinox PC</h3><span>Windows · 4 capturas</span></div><div class="shots">
-<a class="shot" href="Screenshots/Kinox-pc-1.png" data-lightbox><img src="Screenshots/Kinox-pc-1.png" alt="Kinox PC, captura 1" loading="lazy"><span>Inicio</span></a>
-<a class="shot" href="Screenshots/Kinox-pc-2.png" data-lightbox><img src="Screenshots/Kinox-pc-2.png" alt="Kinox PC, captura 2" loading="lazy"><span>Catálogo</span></a>
-<a class="shot" href="Screenshots/Kinox-pc-3.png" data-lightbox><img src="Screenshots/Kinox-pc-3.png" alt="Kinox PC, captura 3" loading="lazy"><span>Reproductor</span></a>
-<a class="shot" href="Screenshots/Kinox-pc-4.png" data-lightbox><img src="Screenshots/Kinox-pc-4.png" alt="Kinox PC, captura 4" loading="lazy"><span>Más funciones</span></a>
-</div></div>
-<div class="gallery-block" id="capturas-kinoxtv"><div class="gallery-title"><h3>KinoxTV</h3><span>Roku</span></div><div class="shots"><div class="shot placeholder"><div><b>Inicio</b><small>Próximamente</small></div></div><div class="shot placeholder"><div><b>Explorar</b><small>Próximamente</small></div></div><div class="shot placeholder"><div><b>Reproducción</b><small>Próximamente</small></div></div></div></div>
-<div class="gallery-block" id="capturas-playzone" style="grid-column:1/-1"><div class="gallery-title"><h3>PlayZoneTV</h3><span>Roku</span></div><div class="shots">
-<a class="shot" href="Screenshots/Home-PlayZone.png" data-lightbox><img src="Screenshots/Home-PlayZone.png" alt="Pantalla principal de PlayZoneTV" loading="lazy"><span>Pantalla principal</span></a>
-<a class="shot" href="Screenshots/View-PlayZone.png" data-lightbox><img src="Screenshots/View-PlayZone.png" alt="Secciones de PlayZoneTV" loading="lazy"><span>Secciones</span></a>
-<a class="shot" href="Screenshots/Reproductor-PlayZone.png" data-lightbox><img src="Screenshots/Reproductor-PlayZone.png" alt="Reproductor de PlayZoneTV" loading="lazy"><span>Reproductor</span></a>
-<div class="gallery-block" id="capturas-rynox" style="grid-column:1/-1"><div class="gallery-title"><h3>Rynox</h3><span>Android · 7 capturas</span></div><div class="shots">
-<a class="shot" href="Screenshots/Rinox1.JPG" data-lightbox><img src="Screenshots/Rinox1.JPG" alt="Rynox, captura 1" loading="lazy"><span>Vista 1</span></a>
-<a class="shot" href="Screenshots/Rinox2.JPG" data-lightbox><img src="Screenshots/Rinox2.JPG" alt="Rynox, captura 2" loading="lazy"><span>Vista 2</span></a>
-<a class="shot" href="Screenshots/Rinox3.JPG" data-lightbox><img src="Screenshots/Rinox3.JPG" alt="Rynox, captura 3" loading="lazy"><span>Vista 3</span></a>
-<a class="shot" href="Screenshots/Rinox4.JPG" data-lightbox><img src="Screenshots/Rinox4.JPG" alt="Rynox, captura 4" loading="lazy"><span>Vista 4</span></a>
-<a class="shot" href="Screenshots/Rinox5.JPG" data-lightbox><img src="Screenshots/Rinox5.JPG" alt="Rynox, captura 5" loading="lazy"><span>Vista 5</span></a>
-<a class="shot" href="Screenshots/Rinox6.JPG" data-lightbox><img src="Screenshots/Rinox6.JPG" alt="Rynox, captura 6" loading="lazy"><span>Vista 6</span></a>
-<a class="shot" href="Screenshots/Rinox7.JPG" data-lightbox><img src="Screenshots/Rinox7.JPG" alt="Rynox, captura 7" loading="lazy"><span>Vista 7</span></a>
-</div></div>
-</div>
-</section>
-
-<section id="descargas">
-<div class="download-panel">
-<div class="download-intro"><div class="eyebrow">Para Windows · 64 bits</div><h2>Tu próxima experiencia empieza aquí.</h2><p>Descarga Kinox PC versión 0.2.2 desde GitHub Releases. Elige la edición que mejor se adapte a tu forma de usar Windows.</p><a class="btn ghost small" href="https://github.com/r1gox/Kinox-PC/releases/tag/v0.2.2" target="_blank" rel="noopener">Ver versión y notas ↗</a></div>
-<div class="download-cards">
-<div class="download-card"><small>Sin instalación tradicional</small><h3>Kinox Portable</h3><p>Ejecuta la aplicación directamente desde su archivo, sin pasar por un asistente de instalación.</p><a class="btn primary" href="https://github.com/r1gox/Kinox-PC/releases/download/v0.2.2/Kinox_0.2.2_Portable.exe">Descargar Portable ↓</a></div>
-<div class="download-card"><small>Instalación guiada</small><h3>Kinox Setup</h3><p>Instala Kinox en tu equipo mediante un asistente de configuración de Windows.</p><a class="btn primary" href="https://github.com/r1gox/Kinox-PC/releases/download/v0.2.2/Kinox_0.2.2_Setup.exe">Descargar Setup ↓</a></div>
-</div>
-</div>
-</section>
-
-<section id="faq">
-<div class="section-head"><div><div class="eyebrow">Ayuda rápida</div><h2>Preguntas frecuentes</h2></div></div>
-<div class="faq">
-<details><summary>¿Qué edición de Kinox PC debo descargar?</summary><p>Portable se ejecuta directamente desde el archivo. Setup instala la aplicación en Windows mediante un asistente.</p></details>
-<details><summary>¿Desde dónde se descargan las aplicaciones?</summary><p>Los enlaces de descarga de esta página dirigen a las publicaciones oficiales de GitHub Releases de cada proyecto.</p></details>
-<details><summary>¿Kinox necesita conexión a internet?</summary><p>Algunas funciones y contenidos pueden requerir conexión a internet y servicios externos.</p></details>
-<details><summary>¿Qué dispositivos tienen proyectos disponibles?</summary><p>El ecosistema incluye aplicaciones y proyectos para Windows, Android, Roku y navegadores web.</p></details>
-</div>
-</section>
-</main>
-<footer class="wrap footer"><span>© <span id="year"></span> Kinox Studio. Proyectos creados para disfrutar.</span><a href="#inicio">Volver al inicio ↑</a></footer>
-<dialog id="viewer" aria-label="Captura ampliada"><img alt="Captura ampliada"></dialog>
-<script>
-document.getElementById("year").textContent=new Date().getFullYear();
-const viewer=document.getElementById("viewer");
-document.querySelectorAll("[data-lightbox]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();const img=viewer.querySelector("img");img.src=link.href;img.alt=link.querySelector("img").alt;viewer.showModal()}));
-viewer.addEventListener("click",()=>viewer.close());
-viewer.addEventListener("close",()=>{viewer.querySelector("img").src=""});
-</script>
-</body>
-</html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kinox Studio — Entretenimiento en todas tus pantallas</title>
+<meta name="description" content="Kinox Studio: proyectos de entretenimiento para Windows, Android, Roku y la web. Kinox PC, MovieZone, KinoxTV y Rynox.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<div id="bar"></div><header><div class="wrap"><a class="logo" href="#inicio">Kinox Studio</a><nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#funciones">Funciones</a><a href="#capturas">Galería</a><a href="#descargas">Descargas</a><button id="theme" class="btn">Cambiar tema</button></nav></div></header>
+<main><div class="band"><canvas id="waves" aria-hidden="true"></canvas><div class="wrap"><div class="hero" id="inicio"><div><h1>El entretenimiento en todas tus pantallas</h1>
+<p>Experiencias para descubrir, reproducir y disfrutar contenido en tu computadora, tu televisor y tu móvil.</p>
+<div class="actions center"><a class="btn main" href="#descargas">Descargar Kinox PC</a><a class="btn " href="#proyectos">Explorar proyectos</a></div>
+</div><div><div class="stage"><div class="device" data-d="pc"><img src="Screenshots/Kinox-pc-1.png" alt="Computadora"><div class="tvui" aria-label="Vista ilustrativa de KinoxTV"><b>KinoxTV</b><div class="hero-card">Vista ilustrativa</div><small>Películas</small><div class="rail"><i></i><i></i><i></i><i></i><i></i></div><small>Series</small><div class="rail"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+<div class="actions center" role="group" aria-label="Elegir pantalla"><button class="btn" data-pick="pc" data-src="Screenshots/Kinox-pc-1.png" data-alt="Computadora" aria-pressed="true">Computadora</button><button class="btn" data-pick="tv" data-src="Screenshots/Kinox-pc-1.png" data-alt="Televisor" aria-pressed="false">Televisor</button><button class="btn" data-pick="phone" data-src="Screenshots/Rinox1.JPG" data-alt="Teléfono" aria-pressed="false">Teléfono</button></div></div></div>
+</div></div><div class="wrap">
+<section id="proyectos"><h2>Cuatro proyectos, elige tu pantalla</h2><div class="actions filters" role="group" aria-label="Filtrar por plataforma"><button class="btn" data-f="Todos" aria-pressed="true">Todos</button><button class="btn" data-f="Windows" aria-pressed="false">Windows</button><button class="btn" data-f="Web" aria-pressed="false">Web</button><button class="btn" data-f="Roku" aria-pressed="false">Roku</button><button class="btn" data-f="Android" aria-pressed="false">Android</button></div><div class="group"><article class="row" data-p="Windows" style="--c:#3d9df2"><div><h3>Kinox PC</h3><span class="tag">Windows</span></div><p>Películas, series y anime en una aplicación de escritorio, con reproducción multimedia y herramientas integradas.</p><div class="actions"><a class="btn main" href="#descargas">Descargar</a><a class="btn " href="#capturas-kinox">Ver capturas</a></div></article><article class="row" data-p="Web" style="--c:#e8a317"><div><h3>Kinox / MovieZone</h3><span class="tag">Web</span></div><p>Un catálogo en el navegador para descubrir películas, series y anime y consultar sus fichas desde cualquier dispositivo.</p><div class="actions"><a class="btn main" href="https://moviezone-teal.vercel.app/" target="_blank" rel="noopener">Abrir MovieZone</a></div></article><article class="row" data-p="Roku" style="--c:#9b6be8"><div><h3>KinoxTV</h3><span class="tag">Roku</span></div><p>Navegación adaptada al control remoto y una experiencia pensada para pantallas grandes.</p><div class="actions"><span class="soon">Descarga disponible pronto</span></div></article><article class="row" data-p="Android" style="--c:#2fb866"><div><h3>Rynox</h3><span class="tag">Android</span></div><p>Reproductor de música con reproducción en segundo plano, letras sincronizadas, descargas sin conexión e interfaz inspirada en Apple Music.</p><div class="actions"><a class="btn main" href="#capturas-rynox" data-apk="rigoxjz/RYNOX">Descargar APK</a><a class="btn " href="#capturas-rynox">Ver capturas</a></div></article></div></section>
+<section id="capturas"><h2>Una mirada de cerca</h2><p>Toca una imagen para ampliarla. Las capturas de KinoxTV llegarán pronto.</p>
+<div class="group" id="capturas-kinox"><h3>Kinox PC</h3><div class="shots "><a class="shot" href="Screenshots/Kinox-pc-1.png"><img src="Screenshots/Kinox-pc-1.png" alt="Kinox PC: Inicio" loading="lazy"><span>Inicio</span></a><a class="shot" href="Screenshots/Kinox-pc-2.png"><img src="Screenshots/Kinox-pc-2.png" alt="Kinox PC: Catálogo" loading="lazy"><span>Catálogo</span></a><a class="shot" href="Screenshots/Kinox-pc-3.png"><img src="Screenshots/Kinox-pc-3.png" alt="Kinox PC: Reproductor" loading="lazy"><span>Reproductor</span></a><a class="shot" href="Screenshots/Kinox-pc-4.png"><img src="Screenshots/Kinox-pc-4.png" alt="Kinox PC: Más funciones" loading="lazy"><span>Más funciones</span></a></div></div><div class="group" id="capturas-rynox"><h3>Rynox</h3><div class="shots phones"><a class="shot" href="Screenshots/Rinox1.JPG"><img src="Screenshots/Rinox1.JPG" alt="Rynox, vista 1" loading="lazy"><span>Vista 1</span></a><a class="shot" href="Screenshots/Rinox2.JPG"><img src="Screenshots/Rinox2.JPG" alt="Rynox, vista 2" loading="lazy"><span>Vista 2</span></a><a class="shot" href="Screenshots/Rinox3.JPG"><img src="Screenshots/Rinox3.JPG" alt="Rynox, vista 3" loading="lazy"><span>Vista 3</span></a><a class="shot" href="Screenshots/Rinox4.JPG"><img src="Screenshots/Rinox4.JPG" alt="Rynox, vista 4" loading="lazy"><span>Vista 4</span></a><a class="shot" href="Screenshots/Rinox5.JPG"><img src="Screenshots/Rinox5.JPG" alt="Rynox, vista 5" loading="lazy"><span>Vista 5</span></a><a class="shot" href="Screenshots/Rinox6.JPG"><img src="Screenshots/Rinox6.JPG" alt="Rynox, vista 6" loading="lazy"><span>Vista 6</span></a><a class="shot" href="Screenshots/Rinox7.JPG"><img src="Screenshots/Rinox7.JPG" alt="Rynox, vista 7" loading="lazy"><span>Vista 7</span></a></div></div></section>
+<section id="funciones"><h2>Qué hace cada app</h2><div class="actions filters" role="tablist"><button class="btn" role="tab" data-tab="0" aria-selected="true">Kinox PC</button><button class="btn" role="tab" data-tab="1" aria-selected="false">MovieZone</button><button class="btn" role="tab" data-tab="2" aria-selected="false">KinoxTV</button><button class="btn" role="tab" data-tab="3" aria-selected="false">Rynox</button></div><div class="bento" role="tabpanel"><div><h3>Todo en un lugar</h3><p>Películas, series y anime reunidos en una sola aplicación.</p></div><div><h3>Reproducción</h3><p>Reproductor multimedia integrado.</p></div><div><h3>Herramientas</h3><p>Funciones integradas en una interfaz cómoda para computadora.</p></div><div><h3>Dos ediciones</h3><p>Portable o instalador para Windows de 64 bits.</p></div></div><div class="bento" role="tabpanel" hidden><div><h3>Desde el navegador</h3><p>Entra sin instalar nada.</p></div><div><h3>Catálogo</h3><p>Descubre películas, series y anime.</p></div><div><h3>Fichas</h3><p>Consulta la información de cada título.</p></div><div><h3>Cualquier dispositivo</h3><p>Ábrelo en computadora, tableta o móvil.</p></div></div><div class="bento" role="tabpanel" hidden><div><h3>Para Roku</h3><p>Hecha para televisores con Roku.</p></div><div><h3>Control remoto</h3><p>Navegación adaptada a las flechas del control.</p></div><div><h3>Pantalla grande</h3><p>Experiencia pensada para verse desde el sillón.</p></div><div><h3>En tu sala</h3><p>Tu contenido en el televisor.</p></div></div><div class="bento" role="tabpanel" hidden><div><h3>Segundo plano</h3><p>La música sigue mientras usas otras apps.</p></div><div><h3>Letras sincronizadas</h3><p>La letra avanza junto con la canción.</p></div><div><h3>Sin conexión</h3><p>Descarga y escucha offline.</p></div><div><h3>Interfaz</h3><p>Diseño inspirado en Apple Music.</p></div></div></section><section id="descargas"><div class="get"><div><h2>Kinox PC 0.2.2</h2><p>Para Windows de 64 bits.</p></div>
+<div><h3>Portable</h3><p>Se ejecuta desde el archivo, sin instalación.</p><a class="btn main" href="https://github.com/r1gox/Kinox-PC/releases/download/v0.2.2/Kinox_0.2.2_Portable.exe" target="_blank" rel="noopener">Descargar Portable</a></div>
+<div><h3>Setup</h3><p>Se instala con un asistente de Windows.</p><a class="btn main" href="https://github.com/r1gox/Kinox-PC/releases/download/v0.2.2/Kinox_0.2.2_Setup.exe" target="_blank" rel="noopener">Descargar Setup</a></div></div></section>
+<section><h2>Empieza con Kinox PC</h2><ol class="steps"><li><h3>Elige tu edición</h3><p>Portable si no quieres instalar; Setup si prefieres el asistente.</p></li><li><h3>Descarga el archivo</h3><p>Pulsa el botón de tu edición, versión 0.2.2.</p></li><li><h3>Ábrelo</h3><p>Ejecuta Portable o sigue los pasos del instalador.</p></li></ol><div class="scroll"><table><tr><th></th><th>Portable</th><th>Setup</th></tr><tr><td>Instalación</td><td>No requiere</td><td>Con asistente</td></tr><tr><td>Cómo se abre</td><td>Desde el archivo</td><td>Aplicación instalada</td></tr><tr><td>Sistema</td><td>Windows 64 bits</td><td>Windows 64 bits</td></tr></table></div></section><section class="faq"><h2>Preguntas frecuentes</h2><input id="q" type="search" placeholder="Buscar en las preguntas" aria-label="Buscar en las preguntas"><p id="none" hidden>Ninguna pregunta coincide. Prueba con otra palabra.</p><details><summary>¿Qué edición de Kinox PC debo descargar?</summary><p>Portable se ejecuta directamente desde el archivo. Setup instala la aplicación en Windows mediante un asistente.</p></details><details><summary>¿Desde dónde se descargan las aplicaciones?</summary><p>Con los botones de descarga de esta página; el archivo se baja directamente.</p></details><details><summary>¿Kinox necesita conexión a internet?</summary><p>Algunas funciones y contenidos pueden requerir internet y servicios externos.</p></details><details><summary>¿Qué dispositivos tienen proyectos disponibles?</summary><p>Hay proyectos para Windows, Android, Roku y navegadores web.</p></details></section>
+</div></main>
+<p id="msg" role="status" hidden></p><footer class="wrap">© <span id="year"></span> Kinox Studio. Proyectos creados para disfrutar.</footer>
+<a id="top" class="btn main" href="#inicio" hidden>Subir</a><dialog aria-label="Captura ampliada"><img alt=""><div class="actions center"><button class="btn" id="prev">Anterior</button><button class="btn" id="shut">Cerrar</button><button class="btn" id="next">Siguiente</button></div></dialog>
+<script src="script.js"></script></body></html>
