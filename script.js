@@ -44,10 +44,32 @@ function draw(t){const w=waves.width=waves.clientWidth,hh=waves.height=waves.cli
  if(!still)requestAnimationFrame(draw)}
 draw(0);
 
-// APK: baja directamente el archivo de la última versión
-document.querySelectorAll('[data-apk]').forEach(a=>a.onclick=async e=>{e.preventDefault();const say=t=>{msg.textContent=t;msg.hidden=!t};
- say('Preparando la descarga…');
- try{const r=await fetch(`https://api.github.com/repos/${a.dataset.apk}/releases/latest`);const f=(await r.json()).assets.find(x=>x.name.toLowerCase().endsWith('.apk'));
-  location.href=f.browser_download_url;say('Descarga iniciada.')}
- catch(err){say('No se pudo iniciar la descarga. Inténtalo de nuevo en unos minutos.')}
- setTimeout(()=>say(''),6000)});
+// Rynox: consulta GitHub Releases al abrir la página para mostrar siempre la última APK.
+(async()=>{
+ const version=document.getElementById('rynox-version');
+ const status=document.getElementById('rynox-update-status');
+ const link=document.getElementById('rynox-apk');
+ if(!version||!status||!link)return;
+ try{
+  const response=await fetch('https://api.github.com/repos/rigoxjz/RYNOX/releases/latest',{headers:{Accept:'application/vnd.github+json'}});
+  if(!response.ok)throw new Error('GitHub Releases respondió '+response.status);
+  const release=await response.json();
+  const apk=(release.assets||[]).find(asset=>asset.name.toLowerCase()==='rynox-v'+release.tag_name.replace(/^v/i,'')+'.apk')
+    ||(release.assets||[]).find(asset=>asset.name.toLowerCase().endsWith('.apk'));
+  version.textContent='Última versión disponible: '+release.tag_name;
+  if(apk&&apk.browser_download_url){
+   link.href=apk.browser_download_url;
+   link.textContent='Descargar '+release.tag_name;
+   status.textContent='Actualizado automáticamente desde GitHub · '+new Date(release.published_at).toLocaleDateString('es-MX');
+  }else{
+   link.href=release.html_url;
+   link.textContent='Abrir release '+release.tag_name;
+   status.textContent='La versión está publicada, pero no se encontró el APK en sus archivos.';
+  }
+ }catch(error){
+  version.textContent='No se pudo consultar la versión más reciente.';
+  status.textContent='Puedes abrir GitHub para comprobar actualizaciones.';
+  link.href='https://github.com/rigoxjz/RYNOX/releases/latest';
+  link.textContent='Comprobar en GitHub';
+ }
+})();
