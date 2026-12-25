@@ -229,19 +229,21 @@
       version.textContent = 'Última versión disponible: ' + tag;
       if (apk && apk.browser_download_url) {
         downloadLink.href = apk.browser_download_url;
+        downloadLink.removeAttribute('target');
         downloadLink.textContent = 'Descargar ' + tag;
-        status.textContent = 'Actualizado automáticamente desde GitHub' +
+        status.textContent = 'Actualizado automáticamente' +
           (release.published_at ? ' · ' + new Date(release.published_at).toLocaleDateString('es-MX') : '');
       } else {
-        downloadLink.href = release.html_url || 'https://github.com/rigoxjz/RYNOX/releases';
-        downloadLink.textContent = 'Abrir release ' + tag;
+        downloadLink.removeAttribute('href');
+        downloadLink.textContent = 'APK no disponible';
         status.textContent = 'La versión está publicada, pero no se encontró el APK en sus archivos.';
       }
     } catch (error) {
       version.textContent = 'No se pudo consultar la versión más reciente.';
-      status.textContent = 'Puedes abrir GitHub para comprobar actualizaciones.';
-      downloadLink.href = 'https://github.com/rigoxjz/RYNOX/releases/latest';
-      downloadLink.textContent = 'Comprobar en GitHub';
+      status.textContent = 'Vuelve a intentarlo en unos minutos.';
+      downloadLink.href = location.pathname + '#descargas';
+      downloadLink.onclick = () => location.reload();
+      downloadLink.textContent = 'Reintentar';
     }
   })();
 
@@ -257,7 +259,7 @@
         'Herramientas de soporte como FFmpeg y FFprobe para las funciones que las requieren.',
         'Dos ediciones disponibles: Portable y Setup.'
       ],
-      url: 'https://github.com/r1gox/Kinox-PC'
+      url: ''
     },
     'kinox-web': {
       platform: 'WEB · NAVEGADOR',
@@ -282,7 +284,7 @@
         'Buscador de películas e instrucciones dentro de la aplicación.',
         'Instalación por sideload desde el modo desarrollador de Roku; no está en Roku Channel Store.'
       ],
-      url: 'https://github.com/r1gox/KinoxTV'
+      url: ''
     },
     rynox: {
       platform: 'ANDROID · APK',
@@ -294,7 +296,7 @@
         'Descargas para escuchar sin conexión.',
         'Interfaz adaptada a dispositivos Android.'
       ],
-      url: 'https://github.com/rigoxjz/RYNOX/releases/latest'
+      url: ''
     }
   };
 
@@ -323,7 +325,8 @@
           item.textContent = feature;
           featuresNode.appendChild(item);
         });
-        projectLink.href = project.url;
+        projectLink.hidden = !project.url;
+        projectLink.href = project.url || '#';
         if (!projectDialog.open) projectDialog.showModal();
       });
     });
@@ -338,3 +341,11 @@
     projectDialog.addEventListener('cancel', () => {});
   }
 })();
+
+// Recorrido de Rynox.
+document.querySelectorAll('[data-tour]').forEach(button => button.addEventListener('click', () => {
+  const image = document.getElementById('tour-img');
+  image.src = 'Screenshots/Rinox' + button.dataset.tour + '.JPG';
+  image.alt = 'Rynox: ' + button.textContent;
+  document.querySelectorAll('[data-tour]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+}));
