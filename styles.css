@@ -183,3 +183,103 @@ section{padding:104px 0}section>h2{max-width:850px;margin:16px 0 20px;font-size:
 @media(max-width:900px){.wrap{width:min(100% - 40px,720px)}.hero{grid-template-columns:1fr;gap:42px;padding:64px 0}.hero-copy{max-width:680px}.hero h1{max-width:12ch;font-size:clamp(48px,9vw,76px)}.stage{height:auto;min-height:0}.device{width:100%;transform:none}.row{grid-template-columns:1fr 1.4fr;gap:12px 22px}.row .actions{grid-column:1/-1;justify-content:flex-start}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento>div{min-height:160px}}
 @media(max-width:600px){.wrap{width:calc(100% - 32px)}header .wrap{min-height:70px;justify-content:space-between}nav{width:100%;gap:18px;padding:0 0 10px;justify-content:flex-start}nav a{font-size:12px}#theme{flex:0 0 auto;padding:8px 11px;font-size:11px}.hero{padding:52px 0 48px;gap:32px}.eyebrow{font-size:9px;letter-spacing:.13em}.hero h1{font-size:clamp(42px,12vw,62px);max-width:10ch;margin-top:18px}.hero p{font-size:15px;margin:18px 0 24px}.hero .actions .btn{flex:1;min-width:145px;padding:12px 13px}.stage{margin-bottom:14px}.device{border-width:4px;border-radius:12px}.device[data-d=phone]{height:340px;border-radius:27px}.hero .stage+.center{flex-wrap:nowrap;overflow-x:auto;padding:3px 0 8px;justify-content:flex-start}.hero .stage+.center .btn{flex:0 0 auto}.band:after{width:360px;height:360px;right:-190px;top:22%}section{padding:70px 0}section>h2{font-size:clamp(31px,9vw,43px);margin:13px 0}.section-kicker{font-size:9px}#proyectos .filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}#proyectos .filters .btn{flex:0 0 auto}.row{grid-template-columns:1fr;padding:22px 20px;gap:9px}.row .actions{grid-column:auto;justify-content:flex-start}.row p{font-size:13px}.row .actions .btn{flex:1}.shots{grid-template-columns:1fr 1fr;gap:9px}.shot{padding:5px;border-radius:12px}.shot img{border-radius:8px}.phones .shot{flex-basis:145px}.bento{grid-template-columns:1fr 1fr;gap:9px}.bento>div{min-height:155px;padding:17px}.bento h3{font-size:14px}.bento p{font-size:12px;margin-top:10px}.download-category{padding:17px;border-radius:17px}.download-card{padding:20px;min-height:0}.download-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.steps li{padding:18px}.scroll{padding:5px 10px}table{font-size:11px}.faq summary{font-size:14px}footer{line-height:1.8}}
 @media(prefers-reduced-motion:reduce){.device,.shot,.row,.btn,.download-card,.bento>div{transition:none!important;transform:none!important}.device img{animation:none!important}}
+
+
+/* KINOX STUDIO — Mochy-inspired visual pass (neutral dark, clean surfaces) */
+:root{
+  color-scheme:dark;
+  --bg:#09090b;
+  --panel:#111114;
+  --ink:#f4f4f5;
+  --soft:#a1a1aa;
+  --line:#ffffff17;
+  --hi:#c4b5fd;
+  --link:#c4b5fd;
+  --band:#0c0c10;
+  --glow:#a78bfa;
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#f5f5f7;
+  --panel:#ffffff;
+  --ink:#18181b;
+  --soft:#71717a;
+  --line:#18181b18;
+  --hi:#7c5ce0;
+  --link:#6d4bd1;
+  --band:#eeedf3;
+  --glow:#a78bfa;
+}
+html,body{background:var(--bg);color:var(--ink)}
+body{letter-spacing:-.015em}
+header{background:color-mix(in srgb,var(--bg) 88%,transparent);border-color:var(--line);backdrop-filter:blur(24px)}
+header .wrap{min-height:72px}
+.logo{font-family:Figtree,system-ui,sans-serif;font-size:19px;font-weight:800;letter-spacing:-.055em}
+nav{gap:22px;color:var(--soft)}
+nav a.on,nav a:hover{color:var(--ink)}
+#theme{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.band{background:radial-gradient(ellipse at 78% 38%,#a78bfa12,transparent 38%),linear-gradient(180deg,#101014 0%,#09090b 100%)}
+:root[data-theme=light] .band{background:radial-gradient(ellipse at 78% 38%,#8b5cf615,transparent 40%),linear-gradient(180deg,#f0edf5 0%,#f7f7f8 100%)}
+.band:after{width:520px;height:520px;right:-190px;background:radial-gradient(circle,#a78bfa14,transparent 68%);filter:blur(24px)}
+.hero{min-height:620px;gap:54px;padding:76px 0 68px}
+.eyebrow,.section-kicker{color:var(--soft);font-size:10px;letter-spacing:.16em}
+.eyebrow:before,.section-kicker:before{width:18px;background:var(--hi)}
+.hero h1{font-size:clamp(46px,6vw,76px);letter-spacing:-.078em;line-height:1.04}
+.hero h1 span{color:var(--hi);text-shadow:none}
+.hero p{color:#b4b4bd;font-size:16px;line-height:1.8}
+:root[data-theme=light] .hero p{color:#62616b}
+.btn{border:1px solid var(--line);background:#ffffff08;color:var(--ink);border-radius:12px;padding:12px 18px;box-shadow:none}
+.btn:hover{border-color:#a78bfa70;box-shadow:0 8px 25px #0002;transform:translateY(-2px)}
+.btn.main,.main,.btn[aria-pressed=true]{background:#c4b5fd;border-color:#c4b5fd;color:#17121f}
+:root[data-theme=light] .btn.main,:root[data-theme=light] .main,:root[data-theme=light] .btn[aria-pressed=true]{background:#7654d4;border-color:#7654d4;color:white}
+.hero .btn:not(.main){background:#ffffff08;border-color:var(--line);color:var(--ink)}
+.device{border:6px solid #1c1c22;border-radius:18px;box-shadow:0 32px 80px #0009,0 0 0 1px #ffffff12;transform:none}
+.device:hover{transform:translateY(-4px)}
+.device[data-d=phone]{border-radius:32px}
+.hero .stage+.center .btn{border-radius:10px;background:#ffffff08;border-color:var(--line);color:var(--soft)}
+.hero .stage+.center .btn[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#17121f}
+section{padding:92px 0}
+section>h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.07em}
+section>p{color:var(--soft)}
+.row{border:1px solid var(--line);border-radius:15px;background:var(--panel);box-shadow:none}
+.row:before{width:2px;opacity:.8}
+.row:hover{transform:translateY(-2px);border-color:#a78bfa55;background:color-mix(in srgb,var(--panel) 92%,var(--hi))}
+.row .tag{color:var(--soft)}
+#proyectos .filters .btn{background:var(--panel);border-color:var(--line);border-radius:10px;color:var(--soft)}
+#proyectos .filters .btn[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#17121f}
+.shot img{border-radius:12px;border-color:var(--line);background:var(--panel)}
+.shot:hover img{border-color:#a78bfa99}
+.bento>div{border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.bento>div:first-child,.bento>div:last-child{background:#17151d;color:var(--ink)}
+.bento>div:first-child p,.bento>div:last-child p{color:var(--soft)}
+.download-category{background:transparent;border:1px solid var(--line);border-radius:18px;box-shadow:none;padding:24px}
+.download-heading>span{background:var(--panel);border-color:var(--line);color:var(--soft)}
+.download-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:none}
+.download-card:before{height:2px;background:linear-gradient(90deg,var(--hi),transparent)}
+.download-card:hover{border-color:#a78bfa66;box-shadow:0 14px 35px #0003}
+.download-card .tag{background:#ffffff08;color:var(--soft)}
+.download-actions .main{background:var(--hi);border-color:var(--hi);color:#17121f}
+.download-actions .btn:not(.main){background:transparent;border-color:var(--line);color:var(--ink)}
+.project-info-trigger{background:#ffffff06;color:var(--ink)}
+.project-dialog{background:var(--panel);border-color:var(--line);border-radius:18px}
+.project-feature{background:var(--bg);border-color:var(--line)}
+.steps li{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--hi);border-radius:14px}
+.steps li:before{color:var(--hi)}
+.scroll{background:var(--panel);border:1px solid var(--line);border-radius:13px}
+th,td{border-color:var(--line)}
+.faq details{border-color:var(--line)}
+.faq summary:after{color:var(--hi)}
+#q{background:var(--panel);border-color:var(--line);border-radius:11px}
+footer{border-color:var(--line);color:var(--soft)}
+#top{background:var(--hi);color:#17121f}
+#msg{background:var(--panel);border-color:var(--line)}
+@media(max-width:900px){.hero{gap:36px}}
+@media(max-width:600px){
+  header .wrap{min-height:68px}
+  .hero{padding:48px 0 42px}
+  .hero h1{font-size:clamp(40px,11vw,58px)}
+  section{padding:68px 0}
+  .row{border-radius:13px}
+  .download-category{padding:16px;border-radius:15px}
+  .download-card{border-radius:13px}
+}
